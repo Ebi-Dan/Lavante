@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <WishlistButton product={product} fullWidth />
             </div>
 
-            <a href="https://wa.me/2348131930371?text=Hello%20Lavante!%20I%20want%20to%20order%20this%20product" target="_blank" className="mt-3 flex h-13 items-center justify-center gap-2 border border-[#25D366] text-xs font-bold uppercase tracking-wider text-[#168c43]"><MessageCircle size={18}/>Order via WhatsApp</a>
+            <a href="https://wa.me/2348021622848?text=Hello%20Lavante!%20I%20want%20to%20order%20this%20product" target="_blank" className="mt-3 flex h-13 items-center justify-center gap-2 border border-[#25D366] text-xs font-bold uppercase tracking-wider text-[#168c43]"><MessageCircle size={18}/>Order via WhatsApp</a>
 
             <div className="mt-8 border-t border-black/10 pt-6">
               <h2 className="font-semibold">Description</h2>

@@ -47,7 +47,7 @@ create policy "admin manage orders" on public.orders for all using(public.is_adm
 create policy "admin manage coupons" on public.coupons for all using(public.is_admin()) with check(public.is_admin());
 create policy "admin manage settings" on public.settings for all using(public.is_admin()) with check(public.is_admin());
 
-insert into public.settings(id,announcement,whatsapp_number,delivery_fees) values (1,'Pay on Delivery — Lagos Only | Nationwide Delivery | Easy Returns','2348131930371','{"lagos":2500,"other_states":5000}') on conflict(id) do nothing;
+insert into public.settings(id,announcement,whatsapp_number,delivery_fees) values (1,'Pay on Delivery — Lagos Only | Nationwide Delivery | Easy Returns','2348021622848','{"lagos":2500,"other_states":5000}') on conflict(id) do nothing;
 
 insert into public.categories (name, department, slug) values
 ('Sneakers','footwear','sneakers'),
