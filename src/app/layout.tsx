@@ -10,8 +10,8 @@ import { WishlistProvider } from "@/components/WishlistProvider";
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Lavante — Men's Footwear & Grooming", template: "%s | Lavante" },
-  description: "Premium men's footwear and grooming essentials in Lagos and across Nigeria.",
+  title: { default: "Lavante — Cosmetics, Grooming & Footwear", template: "%s | Lavante" },
+  description: "Thoughtful cosmetics and grooming essentials, with a curated footwear collection. Delivered across Nigeria.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

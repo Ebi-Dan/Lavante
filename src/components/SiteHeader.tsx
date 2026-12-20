@@ -15,7 +15,7 @@ export default function SiteHeader() {
   return (
     <>
       <div className="hidden border-b border-black/10 bg-white px-5 py-2 text-center text-[10px] font-bold uppercase tracking-[0.16em] sm:block">
-        Pay on Delivery — Lagos Only <span className="mx-3">•</span> Nationwide Delivery <span className="mx-3">•</span> Easy Returns
+        Thoughtful cosmetics &amp; grooming <span className="mx-3">•</span> Nationwide delivery <span className="mx-3">•</span> Pay on delivery in Lagos
       </div>
       <header className="sticky top-0 z-50 bg-white">
         <div className="relative flex h-[78px] items-center justify-between px-4 sm:h-[92px] sm:px-8">
@@ -63,7 +63,7 @@ export default function SiteHeader() {
               type="search"
               name="q"
               aria-label="Search products"
-              placeholder="Search footwear, skincare, fragrance..."
+              placeholder="Search skincare, grooming, fragrance..."
               className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none"
             />
             <button type="submit" className="h-9 bg-[#171717] px-4 text-xs font-bold uppercase tracking-wider text-white">
@@ -78,8 +78,8 @@ export default function SiteHeader() {
               [
                 ["Home", "/"],
                 ["About Us", "/about"],
-                ["Footwear", "/footwear"],
                 ["Cosmetics & Grooming", "/cosmetics"],
+                ["Footwear · curated collection", "/footwear"],
                 ["New Arrivals", "/shop?sort=new"],
                 ["Track Order", "/track"],
                 ["Help", "/help"],
