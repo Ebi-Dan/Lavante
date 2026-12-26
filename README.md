@@ -23,7 +23,7 @@ Products are read from `public.products`. In Supabase, open **Table Editor → p
 - `name`, `slug` (unique, lowercase words separated by hyphens), `price` (number in naira), `department` (`footwear` or `cosmetics`), and `subcategory`.
 - Set `status` to `active` for the item to appear on the site. `draft` and `out_of_stock` items are not listed.
 - Add image URLs to `images`, which is a text array. Use publicly accessible HTTPS image URLs. Supabase Storage images must be in a public bucket; the site accepts public Supabase Storage URLs and Unsplash URLs.
-- Optional fields include `description`, `sale_price`, `brand`, `stock_count`, `footwear_sizes`, `color`, `volume`, `skin_hair_tags`, and `ingredients`.
+- Optional fields include `description`, `sale_price`, `brand`, `stock_count`, `footwear_sizes`, `color`, `volume`, `skin_hair_tags`, and `ingredients`. `price` is the regular price; leave `sale_price` blank (NULL) when the product is not on sale. Do not enter `0` for a missing sale price.
 
 Example SQL for a footwear product:
 

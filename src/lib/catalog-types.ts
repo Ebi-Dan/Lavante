@@ -20,4 +20,4 @@ export type CatalogProduct = {
 };
 
 export const formatNaira = (value: number) =>
-  `₦${value.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `₦${value.toLocaleString("en-NG", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
