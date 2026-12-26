@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppChatButton from "@/components/WhatsAppChatButton";
+import { AuthProvider } from "@/components/AuthProvider";
 import { CartProvider } from "@/components/CartProvider";
 import { WishlistProvider } from "@/components/WishlistProvider";
 
@@ -18,14 +19,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${manrope.variable} min-h-full antialiased`}>
-        <CartProvider>
-          <WishlistProvider>
-            <SiteHeader />
-            <main>{children}</main>
-            <SiteFooter />
-            <WhatsAppChatButton />
-          </WishlistProvider>
-        </CartProvider>
+        <AuthProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <SiteHeader />
+              <main>{children}</main>
+              <SiteFooter />
+              <WhatsAppChatButton />
+            </WishlistProvider>
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );

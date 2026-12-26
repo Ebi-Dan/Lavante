@@ -28,7 +28,9 @@ export default function AccountPage() {
     });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       setSessionEmail(session?.user.email ?? "");
-      if (event === "PASSWORD_RECOVERY") setMode("reset");
+      if (event === "PASSWORD_RECOVERY" || new URLSearchParams(window.location.search).get("mode") === "reset") {
+        setMode("reset");
+      }
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -39,7 +41,7 @@ export default function AccountPage() {
     setMessage("");
 
     if (!supabase) {
-      setError("Account setup is incomplete. Add your Supabase Project URL and anon key to .env.local, then restart the website.");
+      setError("Account services are not configured for this site. Please contact support.");
       return;
     }
     if (mode !== "forgot" && password.length < 6) {

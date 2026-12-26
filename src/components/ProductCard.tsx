@@ -8,15 +8,17 @@ import type { CatalogProduct } from "@/lib/catalog-types";
 import { formatNaira } from "@/lib/catalog-types";
 import { useCart } from "@/components/CartProvider";
 import { useWishlist } from "@/components/WishlistProvider";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function ProductCard({ product }: { product: CatalogProduct }) {
   const { addItem } = useCart();
   const { isFavorite, toggleFavorite } = useWishlist();
+  const { isLoading: authLoading } = useAuth();
   const [added, setAdded] = useState(false);
   const favorite = isFavorite(product.id);
 
   const addToCart = () => {
-    addItem(product, 1);
+    if (!addItem(product, 1)) return;
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1200);
   };
@@ -32,10 +34,10 @@ export default function ProductCard({ product }: { product: CatalogProduct }) {
           <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
         </Link>
         {product.sale_price && <span className="absolute left-3 top-3 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider">Sale</span>}
-        <button aria-label={`Add ${product.name} to wishlist`} onClick={toggleWishlist} className="absolute right-3 top-3 rounded-full bg-white p-2 shadow-sm">
+        <button aria-label={`Add ${product.name} to wishlist`} onClick={toggleWishlist} disabled={authLoading} className="absolute right-3 top-3 rounded-full bg-white p-2 shadow-sm">
           <Heart size={16} color={favorite ? "red" : "currentColor"} />
         </button>
-        <button onClick={addToCart} className="absolute bottom-3 left-3 right-3 translate-y-0 bg-white py-3 text-center text-xs font-bold uppercase tracking-wider transition md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+        <button onClick={addToCart} disabled={authLoading} className="absolute bottom-3 left-3 right-3 translate-y-0 bg-white py-3 text-center text-xs font-bold uppercase tracking-wider transition md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
           {added ? "Added to cart" : "Add to cart"}
         </button>
       </div>

@@ -6,10 +6,12 @@ import { Heart, Trash2, ShoppingBag } from "lucide-react";
 import { useWishlist } from "@/components/WishlistProvider";
 import { useCart } from "@/components/CartProvider";
 import { formatNaira } from "@/lib/catalog-types";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function WishlistPage() {
   const { items, toggleFavorite } = useWishlist();
   const { addItem } = useCart();
+  const { isLoading: authLoading } = useAuth();
 
   if (!items.length) {
     return (
@@ -42,6 +44,7 @@ export default function WishlistPage() {
               <button
                 type="button"
                 onClick={() => toggleFavorite(product)}
+                disabled={authLoading}
                 aria-label={`Remove ${product.name} from wishlist`}
                 className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm"
               >
@@ -55,6 +58,7 @@ export default function WishlistPage() {
               <button
                 type="button"
                 onClick={() => addItem(product, 1)}
+                disabled={authLoading}
                 className="mt-4 flex h-11 w-full items-center justify-center gap-2 bg-[#171717] text-xs font-bold uppercase tracking-wider text-white"
               >
                 <ShoppingBag size={16} /> Add to cart

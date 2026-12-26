@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { CatalogProduct } from "@/lib/catalog-types";
+import { useAuth } from "@/components/AuthProvider";
 
 export type CartItem = { product: CatalogProduct; quantity: number; variant?: string };
 
@@ -9,7 +10,7 @@ type CartContextType = {
   items: CartItem[];
   count: number;
   subtotal: number;
-  addItem: (product: CatalogProduct, quantity?: number, variant?: string) => void;
+  addItem: (product: CatalogProduct, quantity?: number, variant?: string) => boolean;
   setQuantity: (productId: string, quantity: number, variant?: string) => void;
   removeItem: (productId: string, variant?: string) => void;
   clearCart: () => void;
@@ -18,6 +19,7 @@ type CartContextType = {
 const CartContext = createContext<CartContextType | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const { requireAccount } = useAuth();
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
@@ -34,11 +36,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, hydrated]);
 
   const addItem = (product: CatalogProduct, quantity = 1, variant?: string) => {
+    if (!requireAccount()) return false;
     setItems((current) => {
       const found = current.find((item) => item.product.id === product.id && item.variant === variant);
       if (found) return current.map((item) => item.product.id === product.id && item.variant === variant ? { ...item, quantity: item.quantity + quantity } : item);
       return [...current, { product, quantity, variant }];
     });
+    return true;
   };
 
   const setQuantity = (productId: string, quantity: number, variant?: string) => {
@@ -62,7 +66,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setQuantity,
     removeItem,
     clearCart: () => setItems([]),
-  }), [items]);
+  }), [items, addItem, requireAccount]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

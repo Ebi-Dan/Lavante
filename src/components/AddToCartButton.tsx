@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import { useAuth } from "@/components/AuthProvider";
 import type { CatalogProduct } from "@/lib/catalog-types";
 
 export default function AddToCartButton({ product, variant }: { product: CatalogProduct; variant?: string }) {
   const { addItem } = useCart();
+  const { isLoading: authLoading } = useAuth();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -30,10 +32,11 @@ export default function AddToCartButton({ product, variant }: { product: Catalog
         <button
           type="button"
           onClick={() => {
-            addItem(product, quantity, variant);
+            if (!addItem(product, quantity, variant)) return;
             setAdded(true);
             window.setTimeout(() => setAdded(false), 1400);
           }}
+          disabled={authLoading}
           className="h-13 flex-1 bg-[#171717] px-5 text-xs font-bold uppercase tracking-wider text-white"
         >
           {added ? "Added to cart" : "Add to cart"}

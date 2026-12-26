@@ -59,7 +59,7 @@ The existing row-level security policy still limits public reads to products wit
 
 ## Password recovery setup
 
-The account page sends reset links through Supabase Auth. In **Authentication → URL Configuration**, add your site’s account URL as an allowed redirect, for example `http://localhost:3000/account?mode=reset` for local testing and `https://your-domain.com/account?mode=reset` for production. Configure Supabase Auth email delivery so customers can receive the link.
+The account page sends reset links through Supabase Auth. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in your hosting provider before building the production site. In **Authentication → URL Configuration**, add your site’s account URL as an allowed redirect, for example `http://localhost:3000/account?mode=reset` for local testing and `https://your-domain.com/account?mode=reset` for production. Configure Supabase Auth email delivery so customers can receive the link.
 
 ## Getting Started
 
